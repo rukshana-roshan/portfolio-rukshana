@@ -1,7 +1,34 @@
-:root{
---orange:#FF4518;--orange-soft:#FF6E4D;--orange-deep:#C93208;
---ink:#2A2A2A;--dark:#262626;--card:#3B3B3B;--black:#090909;
---muted:#5F5F5F;--surface:#F1F1F1;--white:#FFFFFF;
---font-head:Syne,sans-serif;--font-body:Roboto,sans-serif;
---r-pill:999px;--r-section:40px;--r-card:24px;
---container:1200px;--space-section:96px}
+/* ==========================================================================
+   tokens.css — THEME SETTINGS
+   --------------------------------------------------------------------------
+   Change a value here and it updates everywhere on the site.
+   ========================================================================== */
+
+:root {
+  /* ----- Brand colours ----- */
+  --orange: #ff4518; /* main accent (buttons, highlights) */
+  --orange-soft: #ff6e4d; /* lighter accent */
+  --orange-deep: #c93208; /* darker accent */
+
+  /* ----- Neutral colours ----- */
+  --ink: #2a2a2a; /* main text colour */
+  --dark: #262626; /* dark section background */
+  --card: #3b3b3b; /* cards on dark sections */
+  --black: #090909; /* navigation bar */
+  --muted: #5f5f5f; /* secondary text */
+  --surface: #f1f1f1; /* light grey section background */
+  --white: #ffffff;
+
+  /* ----- Fonts (files are in the fonts/ folder) ----- */
+  --font-head: Syne, sans-serif; /* headings */
+  --font-body: Roboto, sans-serif; /* body text */
+
+  /* ----- Rounded corners ----- */
+  --r-pill: 999px; /* fully rounded (buttons, nav) */
+  --r-section: 40px; /* big section panels */
+  --r-card: 24px; /* cards */
+
+  /* ----- Layout ----- */
+  --container: 1200px; /* max page width */
+  --space-section: 96px; /* space above/below each section */
+}

@@ -1,0 +1,304 @@
+/* ==========================================================================
+   skills.css — Skills section cards
+   --------------------------------------------------------------------------
+   Hover / focus / tap animations: accent line, animated icons, chips.
+   Works together with skills.js.
+   ========================================================================== */
+
+/* Skills: calm hover motion. No glow: lift, a drawn accent line, and icons that act out each skill. */
+#skills {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#skills .skill {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.35s,
+    background-color 0.35s,
+    outline-color 0.35s,
+    opacity 0.7s,
+    translate 0.8s var(--ease),
+    scale 0.8s var(--ease);
+}
+#skills .svc {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+#skills .mini {
+  border: 1px solid #ffffff24;
+}
+/* accent line that draws across the top edge */
+#skills .skill:after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease);
+}
+#skills h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#skills .mini h3 {
+  font-size: 19px;
+  gap: 12px;
+}
+.ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.mini .ico {
+  width: 30px;
+  height: 30px;
+  stroke-width: 3;
+}
+.ico .acc {
+  stroke: var(--orange-soft);
+}
+.ico .led {
+  fill: var(--orange-soft);
+}
+.ico .d {
+  stroke-dasharray: 1 1;
+}
+.ico * {
+  transform-box: view-box;
+}
+#skills .chips li {
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    opacity 0.25s,
+    transform 0.25s var(--ease);
+  cursor: default;
+}
+#skills .arrow {
+  transition:
+    transform 0.45s var(--ease),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+/* heading underline */
+#skills h2 {
+  position: relative;
+}
+#skills h2:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 64px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 3px;
+  transform-origin: left;
+  animation: uline linear both;
+  animation-timeline: view();
+  animation-range: entry 20% cover 35%;
+}
+@keyframes uline {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* one active state, shared by mouse hover, keyboard focus and tap */
+#skills .skill:is(:focus-within, .play) {
+  transform: translateY(-6px);
+  outline-color: #ff6e4d80;
+}
+#skills .mini:is(:focus-within, .play) {
+  border-color: #ff6e4d80;
+  background: #ffffff08;
+}
+#skills .skill:is(:focus-within, .play):after {
+  transform: scaleX(1);
+}
+#skills .skill:is(:focus-within, .play) .d {
+  animation: draw 0.9s var(--ease) both;
+}
+#skills .skill:is(:focus-within, .play) .late {
+  animation-delay: 0.45s;
+}
+#skills .skill:is(:focus-within, .play) .bl {
+  animation: left 0.8s var(--ease);
+}
+#skills .skill:is(:focus-within, .play) .br {
+  animation: right 0.8s var(--ease);
+}
+#skills .skill:is(:focus-within, .play) .led {
+  animation: led 0.9s ease 2;
+}
+#skills .skill:is(:focus-within, .play) .l2 {
+  animation-delay: 0.3s;
+}
+#skills .skill:is(:focus-within, .play) .top {
+  animation: up 0.9s var(--ease);
+}
+#skills .skill:is(:focus-within, .play) .low {
+  animation: down 0.9s var(--ease);
+}
+#skills .skill:is(:focus-within, .play) .chips li {
+  animation: wave 0.55s var(--ease);
+}
+#skills .svc:is(:focus-within, .play) .arrow {
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  #skills .svc.skill:hover {
+    transform: translateY(-6px);
+    outline-color: #ff6e4d80;
+    background: var(--card);
+  }
+  #skills .mini.skill:hover {
+    transform: translateY(-6px);
+    border-color: #ff6e4d80;
+    background: #ffffff08;
+  }
+  #skills .skill:hover:after {
+    transform: scaleX(1);
+  }
+  #skills .skill:hover .d {
+    animation: draw 0.9s var(--ease) both;
+  }
+  #skills .skill:hover .late {
+    animation-delay: 0.45s;
+  }
+  #skills .skill:hover .bl {
+    animation: left 0.8s var(--ease);
+  }
+  #skills .skill:hover .br {
+    animation: right 0.8s var(--ease);
+  }
+  #skills .skill:hover .led {
+    animation: led 0.9s ease 2;
+  }
+  #skills .skill:hover .l2 {
+    animation-delay: 0.3s;
+  }
+  #skills .skill:hover .top {
+    animation: up 0.9s var(--ease);
+  }
+  #skills .skill:hover .low {
+    animation: down 0.9s var(--ease);
+  }
+  #skills .skill:hover .chips li {
+    animation: wave 0.55s var(--ease);
+  }
+  #skills .svc:hover .arrow {
+    transform: rotate(45deg);
+    background: var(--card);
+    border-color: var(--card);
+  }
+  #skills .svc .arrow:hover {
+    background: var(--orange-deep);
+  }
+  #skills .chips:hover li {
+    opacity: 0.55;
+  }
+  #skills .chips li:hover {
+    opacity: 1;
+    background: var(--orange-deep);
+    border-color: var(--orange-deep);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+/* chips answer one after another, like layers of a stack */
+#skills .chips li:nth-child(2) {
+  animation-delay: 0.05s !important;
+}
+#skills .chips li:nth-child(3) {
+  animation-delay: 0.1s !important;
+}
+#skills .chips li:nth-child(4) {
+  animation-delay: 0.15s !important;
+}
+#skills .chips li:nth-child(5) {
+  animation-delay: 0.2s !important;
+}
+#skills .chips li:nth-child(6) {
+  animation-delay: 0.25s !important;
+}
+#skills .chips li:nth-child(7) {
+  animation-delay: 0.3s !important;
+}
+#skills .chips li:nth-child(8) {
+  animation-delay: 0.35s !important;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes left {
+  45% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes right {
+  45% {
+    transform: translateX(3px);
+  }
+}
+@keyframes up {
+  45% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes down {
+  45% {
+    transform: translateY(3px);
+  }
+}
+@keyframes led {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes wave {
+  45% {
+    translate: 0 -4px;
+    border-color: var(--orange-soft);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skills .skill,
+  #skills .skill *,
+  #skills .skill:after,
+  #skills h2:after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  #skills .skill:hover:after,
+  #skills .skill:is(:focus-within, .play):after {
+    transform: none !important;
+  }
+  #skills .skill:not(:hover, :focus-within):after {
+    opacity: 0;
+  }
+}
+#skills .arrow {
+  right: 6px;
+  bottom: 6px;
+  width: 84px;
+  height: 84px;
+}

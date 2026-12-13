@@ -1,0 +1,49 @@
+/* ==========================================================================
+   cursor.css — custom mouse cursor
+   --------------------------------------------------------------------------
+   Orange cursor (mouse devices only). Works with cursor.js.
+   ========================================================================== */
+
+/* brand cursor: orange fill; black edge on light surfaces, white edge on dark ones. Mouse devices only. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    --c-arrow:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5%203V25.500L10.800%2020.300L14.600%2028.800L20%2026.400L16.200%2018.200L24%2017.800Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23090909%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        5 3,
+      auto;
+    --c-hand:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M11%205.500C11%202.200%2016%202.200%2016%205.500V14C16.600%2012%2020.400%2012.200%2020.500%2014.400C21.300%2012.600%2024.600%2013%2024.800%2015.200C25.800%2013.800%2029%2014.200%2029%2016.800V21C29%2026.500%2025.500%2030%2020.500%2030H18C15%2030%2013%2028.800%2011.300%2026.200L6.800%2019.800C5%2017%208.500%2014.800%2010.500%2017.200L11%2017.800Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23090909%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        13 3,
+      pointer;
+    --c-text:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M10%203H22V7.500H18.200V24.500H22V29H10V24.500H13.800V7.500H10Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23090909%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        16 16,
+      text;
+  }
+  html.on-dark {
+    --c-arrow:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5%203V25.500L10.800%2020.300L14.600%2028.800L20%2026.400L16.200%2018.200L24%2017.800Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        5 3,
+      auto;
+    --c-hand:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M11%205.500C11%202.200%2016%202.200%2016%205.500V14C16.600%2012%2020.400%2012.200%2020.500%2014.400C21.300%2012.600%2024.600%2013%2024.800%2015.200C25.800%2013.800%2029%2014.200%2029%2016.800V21C29%2026.500%2025.500%2030%2020.500%2030H18C15%2030%2013%2028.800%2011.300%2026.200L6.800%2019.800C5%2017%208.500%2014.800%2010.500%2017.200L11%2017.800Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        13 3,
+      pointer;
+    --c-text:
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M10%203H22V7.500H18.200V24.500H22V29H10V24.500H13.800V7.500H10Z%27%20fill%3D%27%23FF4518%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%272.200%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E')
+        16 16,
+      text;
+  }
+  html,
+  html *,
+  html *::backdrop {
+    cursor: var(--c-arrow) !important;
+  }
+  html :is(a, button, [data-zoom], summary, [role='button']),
+  html :is(a, button, [data-zoom], summary, [role='button']) * {
+    cursor: var(--c-hand) !important;
+  }
+  html :is(input, textarea) {
+    cursor: var(--c-text) !important;
+  }
+}

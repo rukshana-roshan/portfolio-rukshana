@@ -1,0 +1,327 @@
+/* ==========================================================================
+   textfx.css — text effects & About portrait
+   --------------------------------------------------------------------------
+   Letter / word animations, highlight marker, portrait stage.
+   Works together with textfx.js.
+   ========================================================================== */
+
+/* phone version of the portrait block */
+.circ picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.idtag {
+  display: none;
+}
+@media (max-width: 900px) {
+  #about .why {
+    gap: 0;
+  }
+  .circ {
+    width: 236px;
+    margin: 0 auto;
+    padding: 9px !important;
+  }
+  .circ img {
+    object-position: 50% 100% !important;
+  }
+  .js-focus .circ:after {
+    -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 calc(100% - 5px));
+  }
+  .idtag {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    margin: -14px auto 32px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 14px 26px;
+    box-shadow: 0 14px 34px #0000001a;
+    text-align: center;
+  }
+  .idtag b {
+    font: 600 20px var(--font-head);
+  }
+  .idtag span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .idtag em {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #ddd;
+    border-radius: 99px;
+    padding: 3px 14px;
+  }
+  .idtag em:before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a9c4a;
+  }
+}
+
+/* headings: letters rise out of blur, one by one */
+.tx-letters .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.tx-letters .c {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.7em;
+  rotate: 8deg;
+  filter: blur(8px);
+  transition:
+    opacity 0.5s,
+    translate 0.7s cubic-bezier(0.2, 1.3, 0.4, 1),
+    rotate 0.7s cubic-bezier(0.2, 1.3, 0.4, 1),
+    filter 0.5s;
+  transition-delay: calc(var(--i) * 38ms);
+}
+.tx-letters.go .c {
+  opacity: 1;
+  translate: 0 0;
+  rotate: 0deg;
+  filter: none;
+}
+/* titles and short copy: words step up into place */
+.tx-words .w {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.9em;
+  transition:
+    opacity 0.45s,
+    translate 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * var(--step, 60ms) + 0.1s);
+}
+.tx-words.go .w {
+  opacity: 1;
+  translate: 0 0;
+}
+/* long paragraphs: words light up as you read down */
+.tx-lit .w {
+  opacity: 0.16;
+  transition: opacity 0.25s linear;
+}
+/* lists slide in, chips pop */
+.tx-slide {
+  opacity: 0;
+  translate: -34px 0;
+  transition:
+    opacity 0.5s,
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 130ms + 0.15s);
+}
+.tx-slide.go {
+  opacity: 1;
+  translate: 0 0;
+}
+.tx-pop {
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 0.35s,
+    scale 0.55s cubic-bezier(0.2, 1.7, 0.4, 1);
+  transition-delay: calc(var(--i) * 80ms + 0.2s);
+}
+.tx-pop.go {
+  opacity: 1;
+  scale: 1;
+}
+/* highlighted words get a marker stroke */
+.tx-mark {
+  background: linear-gradient(#ff451859, #ff451859) 0 92%/0 36% no-repeat;
+  transition: background-size 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
+}
+.tx-mark.go {
+  background-size: 100% 36%;
+}
+.tl .at small {
+  color: var(--orange-deep);
+}
+
+/* portrait stage: head and shoulders, an orbit, two skill tags and a name card */
+.pstage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+}
+.pframe {
+  position: relative;
+}
+.orbit,
+.pchip {
+  display: none;
+}
+@media (min-width: 901px) {
+  .pframe {
+    width: min(400px, 100% - 64px);
+    aspect-ratio: 1;
+    margin-top: 28px;
+  }
+  .pframe .circ,
+  .js-focus .pframe .circ {
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    background: #fff;
+    position: relative;
+    box-shadow:
+      0 28px 56px #c9320824,
+      0 6px 18px #00000012;
+  }
+  .pframe .circ img {
+    object-position: 50% 100%;
+    transform-origin: 50% 100%;
+    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    background: #ffe3d9;
+  }
+  .js-focus .pframe .circ:after {
+    -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 calc(100% - 8px));
+    mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 calc(100% - 8px));
+  }
+  .orbit {
+    display: block;
+    position: absolute;
+    inset: -26px;
+    border: 1.5px dashed #ff451880;
+    border-radius: 50%;
+    animation: orbit 40s linear infinite;
+  }
+  .orbit:before,
+  .orbit:after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 5px var(--surface);
+  }
+  .orbit:before {
+    left: calc(14.6% - 8px);
+    top: calc(14.6% - 8px);
+  }
+  .orbit:after {
+    right: calc(14.6% - 8px);
+    bottom: calc(14.6% - 8px);
+    background: #090909;
+    width: 11px;
+    height: 11px;
+  }
+  .pchip {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    white-space: nowrap;
+    background: #fff;
+    border-radius: 99px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 12px 28px #0000001f;
+    animation: bob 5s ease-in-out infinite;
+  }
+  .pchip:before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-right: 9px;
+    vertical-align: 1px;
+  }
+  .pchip.a {
+    right: -44px;
+    top: 17%;
+  }
+  .pchip.b {
+    left: -48px;
+    top: 62%;
+    animation-delay: -2.5s;
+  }
+  .pstage .idtag {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    z-index: 2;
+    margin-top: -30px;
+    background: #090909;
+    color: #fff;
+    border-radius: 22px;
+    padding: 14px 32px;
+    box-shadow: 0 16px 36px #00000033;
+    text-align: center;
+  }
+  .pstage .idtag b {
+    font: 600 21px var(--font-head);
+  }
+  .pstage .idtag span {
+    font-size: 14px;
+    color: #cfcfcf;
+  }
+  .pstage .idtag em {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #ffffff40;
+    border-radius: 99px;
+    padding: 3px 14px;
+  }
+  .pstage .idtag em:before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2fd06b;
+  }
+}
+@media (min-width: 901px) and (hover: hover) {
+  .pframe:hover .circ img {
+    scale: 1.04;
+  }
+  .pframe:hover .orbit {
+    border-color: var(--orange);
+  }
+}
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .pchip {
+    animation: none;
+  }
+}
+/* phones: no blur filters while scrolling, they are what made it stutter */
+@media (max-width: 900px) {
+  .tx-letters .c {
+    filter: none !important;
+  }
+  .cine .say {
+    backdrop-filter: none;
+    background: #fffffff2;
+  }
+}
